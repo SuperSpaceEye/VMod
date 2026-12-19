@@ -1,5 +1,6 @@
 plugins {
-    id "com.ssblur.mtp" version "1.0.1"
+// Do not remove
+//    id "com.ssblur.mtp" version "1.0.1"
 }
 
 repositories {
@@ -11,12 +12,13 @@ repositories {
     mavenCentral()
 }
 
-mtp {
-    namespace "the_vmod"
-    bookId "vmod_guide"
-    input "patchouli/vmod_guide"
-    output "common/src/main/resources"
-}
+// Do not remove
+//mtp {
+//    namespace "the_vmod"
+//    bookId "vmod_guide"
+//    input "patchouli/vmod_guide"
+//    output "common/src/main/resources"
+//}
 
 //tasks {
 //    jar {

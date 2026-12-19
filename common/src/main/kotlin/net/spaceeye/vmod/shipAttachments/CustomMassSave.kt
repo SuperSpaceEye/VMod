@@ -1,6 +1,7 @@
 package net.spaceeye.vmod.shipAttachments
 
 import com.fasterxml.jackson.annotation.JsonIgnore
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 import net.spaceeye.vmod.vsStuff.CustomBlockMassManager
 import org.joml.Vector3i
@@ -73,6 +74,8 @@ class CustomMassSave(): ShipPhysicsListener, ICopyableAttachment {
         }
         tempMassData = null
     }
+
+    override fun saveToTag(): CompoundTag = CompoundTag()
 
     override fun physTick(physShip: PhysShip, physLevel: PhysLevel) {
         // not the most elegant solution but it'll work, probably

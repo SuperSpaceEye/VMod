@@ -2,6 +2,7 @@ package net.spaceeye.vmod.shipAttachments
 
 import com.fasterxml.jackson.annotation.JsonIgnore
 import net.minecraft.core.BlockPos
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.level.block.Blocks
 import net.spaceeye.vmod.events.PersistentEvents
@@ -66,6 +67,8 @@ class WeightSynchronizer: ShipPhysicsListener, ServerTickListener, ICopyableAtta
         dimensionId = shipOn.chunkClaimDimension
         updateWeights = true
     }
+
+    override fun saveToTag(): CompoundTag = CompoundTag()
 
     companion object {
         init {

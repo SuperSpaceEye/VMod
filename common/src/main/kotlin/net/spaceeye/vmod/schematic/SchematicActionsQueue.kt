@@ -187,7 +187,8 @@ object SchematicActionsQueue: ServerClosable() {
                             newBe?.also{ level.getChunkAt(pos).addAndRegisterBlockEntity(it) }
                         } else null
 
-                        var tag = if (block is ICopyableBlock) {block.onPaste(level, pos, state, oldToNewId, centerPositions, tag) ?: tag} else tag
+                        //TODO this is incorrect implementation but is fine for now. VSchem should copy joints that are managed by VS
+                        var tag = if (block is ICopyableBlock) {block.onPaste(level, pos, state, oldToNewId, centerPositions, emptyMap(), tag) ?: tag} else tag
                         callbacks.forEach { tag = it(tag) ?: tag }
 
                         if (be is Container && !settings.loadContainers) { return@add }

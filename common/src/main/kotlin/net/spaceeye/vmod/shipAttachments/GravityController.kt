@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.annotation.JsonSerialize
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 import net.spaceeye.vmod.utils.JVector3d
 import net.spaceeye.vmod.vsStuff.VSGravityManager
@@ -52,6 +53,8 @@ class GravityController(
     fun effectiveGravity() = if (useDimensionGravity) dimensionGravity else gravityVector
     override fun onCopy(level: Supplier<ServerLevel>, shipOn: LoadedServerShip, shipsToBeSaved: List<ServerShip>, centerPositions: Map<ShipId, org.joml.Vector3dc>) {}
     override fun onPaste(level: Supplier<ServerLevel>, shipOn: LoadedServerShip, loadedShips: Map<Long, ServerShip>, centerPositions: Map<ShipId, Pair<org.joml.Vector3dc, org.joml.Vector3dc>>) {}
+
+    override fun saveToTag(): CompoundTag = CompoundTag()
 
     companion object {
         fun getOrCreate(ship: LoadedServerShip) =
